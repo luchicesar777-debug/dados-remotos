@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>Dados de colores · Juego</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="desktop-page">
+  <main class="desktop-shell">
+    <header class="topbar">
+      <a class="wordmark" href="./index.html" aria-label="Inicio"><span class="mark">●</span> DADOS</a>
+      <div class="topbar-right"><span class="live-dot"></span><span id="connection-label">Preparando conexión</span></div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">JUEGO EN VIVO</p>
+      <h1>¡A lanzar!</h1>
+      <p class="subtitle">Cuatro dados. Un resultado impredecible.</p>
+    </section>
+
+    <section class="game-panel" aria-label="Área de dados">
+      <div class="dice-stage" id="dice-stage">
+        <div class="die die-empty" id="die-0" aria-label="Dado 1"><span class="pip-grid"></span></div>
+        <div class="die die-empty" id="die-1" aria-label="Dado 2"><span class="pip-grid"></span></div>
+        <div class="die die-empty" id="die-2" aria-label="Dado 3"><span class="pip-grid"></span></div>
+        <div class="die die-empty" id="die-3" aria-label="Dado 4"><span class="pip-grid"></span></div>
+      </div>
+      <div class="roll-actions">
+        <p id="roll-status" class="roll-status" aria-live="polite">Conectá el control remoto para comenzar.</p>
+        <button id="roll-button" class="roll-button" disabled>
+          <span class="roll-icon">↻</span> LANZAR LOS DADOS
+        </button>
+        <p class="keyboard-hint">Los cuatro dados se lanzan al mismo tiempo</p>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">REGISTRO DE PARTIDA</p><h2>Rollos anteriores</h2></div>
+        <span id="roll-count" class="count-pill">0 lanzamientos</span>
+      </div>
+      <div class="history-table">
+        <div class="history-head"><span>LANZAMIENTO</span><span>RESULTADOS</span></div>
+        <div id="history-list" class="history-list">
+          <p class="history-empty">Todavía no hay lanzamientos.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="desktop-footer">
+      <span>Partida <strong id="room-code-display">—</strong></span>
+      <button id="copy-control-link" class="text-button" disabled>Copiar enlace del control ↗</button>
+    </footer>
+  </main>
+
+  <dialog id="setup-dialog" class="setup-dialog">
+    <form method="dialog" class="setup-card">
+      <div class="setup-symbol">⚄</div>
+      <p class="eyebrow">NUEVA PARTIDA</p>
+      <h2>Prepará tu mesa</h2>
+      <p>Se creará una partida privada para conectar la computadora con el celular.</p>
+      <button id="create-room-button" class="roll-button" type="button">CREAR PARTIDA</button>
+      <p id="setup-message" class="setup-message">Primero configurá Firebase en <code>js/firebase-config.js</code>.</p>
+    </form>
+  </dialog>
+
+  <script type="module" src="./js/desktop.js"></script>
+</body>
+</html>

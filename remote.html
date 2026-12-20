@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>Control remoto · Dados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="remote-page">
+  <main class="remote-shell">
+    <header class="remote-header">
+      <a class="wordmark" href="./remote.html"><span class="mark">●</span> CONTROL</a>
+      <span class="connection-chip"><span class="live-dot" id="remote-live-dot"></span><span id="remote-connection">Sin conexión</span></span>
+    </header>
+
+    <section class="remote-intro">
+      <p class="eyebrow">PANEL PRIVADO</p>
+      <h1>Control remoto</h1>
+      <p>Elegí el color que no puede aparecer en los dados.</p>
+    </section>
+
+    <section id="join-panel" class="remote-card">
+      <label class="field-label" for="room-input">CÓDIGO DE PARTIDA</label>
+      <input id="room-input" class="room-input" maxlength="10" autocomplete="off" placeholder="Ej. A7K9P2">
+      <button id="join-button" class="roll-button full-button">CONECTAR</button>
+      <p id="join-message" class="form-message">Ingresá el código que aparece en la computadora.</p>
+    </section>
+
+    <section id="control-panel" class="remote-card" hidden>
+      <div class="connected-room"><span class="live-dot"></span> Conectado a la partida <strong id="connected-room-code"></strong></div>
+      <h2>Elegí el color prohibido</h2>
+      <p class="remote-help">Este color no podrá salir en ninguno de los cuatro dados.</p>
+      <div id="color-options" class="color-options" role="radiogroup" aria-label="Elegir color prohibido">
+        <button class="color-option" data-color="orange" aria-pressed="false"><span class="color-swatch orange"></span><span>Naranja</span></button>
+        <button class="color-option" data-color="blue" aria-pressed="false"><span class="color-swatch blue"></span><span>Azul</span></button>
+        <button class="color-option" data-color="green" aria-pressed="false"><span class="color-swatch green"></span><span>Verde</span></button>
+        <button class="color-option" data-color="yellow" aria-pressed="false"><span class="color-swatch yellow"></span><span>Amarillo</span></button>
+        <button class="color-option" data-color="red" aria-pressed="false"><span class="color-swatch red"></span><span>Rojo</span></button>
+        <button class="color-option" data-color="purple" aria-pressed="false"><span class="color-swatch purple"></span><span>Violeta</span></button>
+      </div>
+      <button id="apply-button" class="roll-button full-button" disabled>CONFIRMAR COLOR</button>
+      <p id="apply-message" class="form-message" aria-live="polite">Seleccioná un color para continuar.</p>
+      <button id="disconnect-button" class="subtle-button">Desconectar este control</button>
+    </section>
+    <footer class="remote-footer">El color elegido solo se muestra en este control.</footer>
+  </main>
+  <script type="module" src="./js/remote.js"></script>
+</body>
+</html>
