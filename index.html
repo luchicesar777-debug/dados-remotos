@@ -2,10 +2,16 @@
 <!doctype html>
 <html lang="es">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Dados de colores</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -37,8 +43,9 @@ body {
 }
 
 .wordmark {
+  font-family: "Lilita One", "Arial Black", sans-serif;
   color: white;
-  font-weight: 900;
+  font-weight: 400;
   text-decoration: none;
   letter-spacing: 2px;
 }
@@ -80,10 +87,12 @@ body {
 h1 {
   margin: 0;
   text-align: center;
+  font-family: "Lilita One", "Arial Black", sans-serif;
   font-size: clamp(25px, 4vw, 42px);
-  font-weight: 900;
+  font-weight: 400;
   letter-spacing: 1px;
-  text-shadow: 0 3px #953f46;
+  color: white;
+  text-shadow: 0 3px 0 #93434b;
 }
 
 .dice-stage {
@@ -116,31 +125,65 @@ h1 {
   display: none;
 }
 
+/* ANIMACION DE LOS DADOS */
+
 .die.rolling {
-  animation: shake .19s infinite alternate;
+  background-color: #e5e5e5 !important;
+  animation: diceMove 0.28s ease-in-out infinite;
 }
 
-@keyframes shake {
-  from { transform: translateY(-5px) rotate(-6deg); }
-  to { transform: translateY(5px) rotate(6deg); }
+.die.rolling:nth-child(2) {
+  animation-delay: 0.06s;
 }
+
+.die.rolling:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.die.rolling:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+@keyframes diceMove {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  35% {
+    transform: translateY(-7px) rotate(-4deg);
+  }
+
+  75% {
+    transform: translateY(-3px) rotate(4deg);
+  }
+}
+
+/* BOTON DE LANZAMIENTO */
 
 .roll-button {
   width: 100%;
   padding: 18px 12px;
   background: #FFD601;
   border: 3px solid white;
-  border-radius: 10px;
-  color: #613336;
-  font: inherit;
-  font-size: 21px;
-  font-weight: 900;
+  border-radius: 7px;
+  color: #ffffff;
+  font-family: "Lilita One", "Arial Black", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  -webkit-text-stroke: 0.6px #a47a00;
+  text-shadow: 0 2px 1px #a47a00;
+  box-shadow: 0 4px 0 #b89416;
   cursor: pointer;
-  box-shadow: 0 4px #a87929;
 }
 
 .roll-button:hover:not(:disabled) {
   background: #ffe446;
+}
+
+.roll-button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b89416;
 }
 
 .roll-button:disabled {
@@ -180,9 +223,13 @@ h1 {
   opacity: .5;
 }
 
+/* HISTORIAL */
+
 h2 {
   margin: 0 0 8px;
-  font-size: 21px;
+  font-family: "Lilita One", "Arial Black", sans-serif;
+  font-weight: 400;
+  font-size: 24px;
 }
 
 .count-pill {
@@ -193,6 +240,8 @@ h2 {
   max-height: 380px;
   overflow-y: auto;
   margin-top: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff80 transparent;
 }
 
 .history-row {
@@ -222,6 +271,8 @@ h2 {
   line-height: 1.5;
 }
 
+/* VENTANA DE NUEVA PARTIDA */
+
 .setup-dialog {
   width: min(400px, 90vw);
   padding: 34px;
@@ -246,6 +297,8 @@ h2 {
   font-size: 13px;
 }
 
+/* ADAPTACION A PANTALLAS PEQUEÑAS */
+
 @media (max-width: 700px) {
   .table-layout {
     grid-template-columns: 1fr;
@@ -268,7 +321,15 @@ h2 {
     border-radius: 12px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .die.rolling {
+    animation: none;
+  }
+}
+
 </style>
+
 </head>
 
 <body class="desktop-page">
@@ -276,11 +337,16 @@ h2 {
 <main class="desktop-shell">
 
   <header class="topbar">
+
     <a class="wordmark" href="./index.html">DADOS</a>
+
     <div class="topbar-right">
       <span class="live-dot"></span>
-      <span id="connection-label">Preparando conexión</span>
+      <span id="connection-label">
+        Preparando conexión
+      </span>
     </div>
+
   </header>
 
   <div class="table-layout">
@@ -290,18 +356,23 @@ h2 {
       <h1>DADOS DE COLORES</h1>
 
       <div id="dice-stage" class="dice-stage">
+
         <div class="die die-empty" id="die-0">
           <span class="pip-grid"></span>
         </div>
+
         <div class="die die-empty" id="die-1">
           <span class="pip-grid"></span>
         </div>
+
         <div class="die die-empty" id="die-2">
           <span class="pip-grid"></span>
         </div>
+
         <div class="die die-empty" id="die-3">
           <span class="pip-grid"></span>
         </div>
+
       </div>
 
       <button id="roll-button" class="roll-button" disabled>
@@ -323,14 +394,21 @@ h2 {
     </section>
 
     <section class="history-section">
-      <h2>Historial</h2>
-      <span id="roll-count" class="count-pill">0 lanzamientos</span>
+
+      <h2>HISTORIAL</h2>
+
+      <span id="roll-count" class="count-pill">
+        0 lanzamientos
+      </span>
 
       <div id="history-list" class="history-list">
+
         <p class="history-empty">
           Todavía no hay lanzamientos.
         </p>
+
       </div>
+
     </section>
 
   </div>
@@ -338,9 +416,13 @@ h2 {
 </main>
 
 <dialog id="setup-dialog" class="setup-dialog">
+
   <form method="dialog">
+
     <div class="setup-symbol">⚄</div>
+
     <h2>NUEVA PARTIDA</h2>
+
     <p>Conectá la computadora con el celular.</p>
 
     <button id="create-room-button" class="roll-button" type="button">
@@ -348,8 +430,109 @@ h2 {
     </button>
 
     <p id="setup-message" class="setup-message"></p>
+
   </form>
+
 </dialog>
+
+<script>
+
+// SONIDO ORIGINAL DE LOS DADOS
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const button = document.getElementById("roll-button");
+  const count = document.getElementById("roll-count");
+
+  let audioContext;
+
+  async function playDiceSound() {
+
+    if (button.disabled) return;
+
+    try {
+
+      const Audio = window.AudioContext ||
+                    window.webkitAudioContext;
+
+      if (!Audio) return;
+
+      audioContext = audioContext || new Audio();
+
+      await audioContext.resume();
+
+      const start = audioContext.currentTime;
+
+      [0, 0.12, 0.29, 0.49, 0.76, 1.1].forEach((delay) => {
+
+        const duration = 0.09;
+
+        const buffer = audioContext.createBuffer(
+          1,
+          Math.floor(audioContext.sampleRate * duration),
+          audioContext.sampleRate
+        );
+
+        const samples = buffer.getChannelData(0);
+
+        for (let i = 0; i < samples.length; i++) {
+
+          samples[i] =
+            (Math.random() * 2 - 1) *
+            Math.pow(1 - i / samples.length, 4);
+
+        }
+
+        const source = audioContext.createBufferSource();
+
+        source.buffer = buffer;
+
+        const filter = audioContext.createBiquadFilter();
+
+        filter.type = "lowpass";
+        filter.frequency.value = 1800;
+
+        const volume = audioContext.createGain();
+
+        volume.gain.value = 0.25;
+
+        source.connect(filter);
+        filter.connect(volume);
+        volume.connect(audioContext.destination);
+
+        source.start(start + delay);
+
+      });
+
+    } catch (error) {
+
+      console.warn("Audio no disponible", error);
+
+    }
+
+  }
+
+  button.addEventListener("click", playDiceSound, true);
+
+  const observer = new MutationObserver(() => {
+
+    if (parseInt(count.textContent, 10) > 0) {
+
+      button.textContent = "¡VOLVER A TIRAR!";
+
+    }
+
+  });
+
+  observer.observe(count, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+
+});
+
+</script>
 
 <script type="module" src="./js/desktop.js"></script>
 
